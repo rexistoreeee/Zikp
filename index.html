@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIKRI DMX 210 MODES</title>
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff007f;
+            --neon-purple: #9d00ff;
+            --bg-dark: #07070c;
+            --card-bg: #11111f;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Header & Tulisan Neon ZIKRI */
+        header {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .neon-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 5px;
+            margin: 0;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink),
+                0 0 80px var(--neon-pink);
+            animation: neonPulse 2s infinite alternate;
+        }
+
+        .sub-title {
+            color: #8a8a9e;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        @keyframes neonPulse {
+            0% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink); }
+            100% { text-shadow: 0 0 7px #fff, 0 0 15px #fff, 0 0 25px var(--neon-blue), 0 0 50px var(--neon-blue), 0 0 70px var(--neon-blue); }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 480px;
+            margin-bottom: 50px;
+        }
+
+        /* Tombol Bluetooth */
+        .btn-connect {
+            width: 100%;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            transition: 0.2s;
+        }
+
+        .btn-connect:active { transform: scale(0.98); }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #ff3333;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ff3333;
+        }
+
+        .connected .status-dot {
+            background-color: #00ff66;
+            box-shadow: 0 0 8px #00ff66;
+        }
+
+        /* Card Kontrol */
+        .zone-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .zone-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #a0a0b8;
+            margin-bottom: 8px;
+        }
+
+        /* Counter Mode Besar */
+        .mode-display-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #090911;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        .btn-nav {
+            background: #1c1c32;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-nav:active { background: var(--neon-purple); }
+
+        .mode-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            accent-color: var(--neon-blue);
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .flex-child {
+            flex: 1;
+        }
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 100%;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: none;
+        }
+
+        /* Efek Animasi Miniatur Lampu */
+        .lamp-preview {
+            width: 100%;
+            height: 10px;
+            background-color: #000;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+            box-shadow: inset 0 0 5px rgba(255,255,255,0.1);
+        }
+
+        .lamp-bar {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, red, yellow, green, cyan, blue, magenta, red);
+            background-size: 300% 100%;
+            animation: rainbowMove 2s infinite linear;
+        }
+
+        @keyframes rainbowMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .log-box {
+            background-color: #000;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #00ff66;
+            max-height: 80px;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="neon-title">Zikri</h1>
+        <div class="sub-title">DMX 210 Multi-Mode Controller</div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Bluetooth Button -->
+        <button class="btn-connect" id="btnConnect" onclick="konekBluetooth()">
+            <div class="status-dot"></div>
+            <span id="btnText">SAMBUNGKAN BLUETOOTH</span>
+        </button>
+
+        <!-- CARD UTAMA: 210 MODES CONTROLLER -->
+        <div class="zone-card">
+            <div class="zone-title">⚡ Master Digital Mode (1 - 210)</div>
+            
+            <label>Pilih Nomor Mode Animasi:</label>
+            <div class="mode-display-container">
+                <button class="btn-nav" onclick="ubahModeManual(-1)">◀</button>
+                <div class="mode-number" id="txtModeNum">MODE 1</div>
+                <button class="btn-nav" onclick="ubahModeManual(1)">▶</button>
+            </div>
+
+            <input type="range" id="sliderMode" min="1" max="210" value="1" oninput="setModeLampu(this.value)">
+
+            <div class="flex-row">
+                <div class="flex-child">
+                    <label>⏱️ Kecepatan Gerak (Speed):</label>
+                    <input type="range" min="1" max="255" value="120" onchange="kirimSetting(2, this.value)">
+                </div>
+                <div class="flex-child">
+                    <label>☀️ Kecerahan (Brightness):</label>
+                    <input type="range" min="0" max="255" value="200" onchange="kirimSetting(3, this.value)">
+                </div>
+            </div>
+
+            <label>Efek Simulasi Alis & Stoplamp:</label>
+            <div class="lamp-preview"><div class="lamp-bar" id="previewLampu"></div></div>
+        </div>
+
+        <!-- CARD TAMBAHAN: WARNA WARNI STATIC (SOLID) -->
+        <div class="zone-card">
+            <div class="zone-title">🎨 Custom Warna Statis (Devil/Shroud)</div>
+            <div class="flex-row">
+                <div class="flex-child">
+                    <label>Warna Alis & Shroud:</label>
+                    <input type="color" value="#00f3ff" oninput="kirimWarnaStatis(4, this.value)">
+                </div>
+                <div class="flex-child">
+                    <label>Warna Devil Eyes:</label>
+                    <input type="color" value="#ff0000" oninput="kirimWarnaStatis(5, this.value)">
+                </div>
+            </div>
+        </div>
+
+        <!-- Logger Box -->
+        <div class="log-box" id="logBox">Sistem Siap. Geser slider untuk berpindah antar 210 Mode Animasi...</div>
+
+    </div>
+
+    <script>
+        let dmxCharacteristic = null;
+
+        async function konekBluetooth() {
+            const logBox = document.getElementById('logBox');
+            try {
+                logBox.innerText = "Mencari modul Bluetooth DMX...";
+                const device = await navigator.bluetooth.requestDevice({
+                    acceptAllDevices: true,
+                    optionalServices: ['4fafc201-1fb5-459e-8fcc-c5c9c331914b']
+                });
+
+                logBox.innerText = "Menghubungkan...";
+                const server = await device.gatt.connect();
+                
+                document.getElementById('btnConnect').classList.add('connected');
+                document.getElementById('btnText').innerText = "TERHUBUNG (ZIKRI DMX)";
+                logBox.innerText = "Sukses Terhubung! Silakan ganti-ganti mode lampumu.";
+            } catch (error) {
+                logBox.innerText = "Koneksi terputus/gagal: " + error.message;
+            }
+        }
+
+        // Fungsi saat slider 210 mode digeser
+        function setModeLampu(nomorMode) {
+            document.getElementById('txtModeNum').innerText = "MODE " + nomorMode;
+            document.getElementById('logBox').innerText = `Mengirim Perintah: Pindah ke Animasi Mode ke-[${nomorMode}]`;
+            
+            // Ubah kecepatan simulasi bar di web berdasarkan mode biar estetik
+            const previewBar = document.getElementById('previewLampu');
+            previewBar.style.animationDuration = (nomorMode % 5 + 0.5) + "s";
+
+            // Mengirim data ke ESP32: [Kode_Perintah_Mode=1, Nomor_Mode]
+            if (dmxCharacteristic) {
+                let data = new Uint8Array([1, nomorMode]);
+                dmxCharacteristic.writeValue(data);
+            }
+        }
+
+        // Fungsi tombol panah kanan kiri
+        function ubahModeManual(arah) {
+            const slider = document.getElementById('sliderMode');
+            let mSekarang = parseInt(slider.value) + arah;
+            if(mSekarang < 1) mSekarang = 210;
+            if(mSekarang > 210) mSekarang = 1;
+            
+            slider.value = mSekarang;
+            setModeLampu(mSekarang);
+        }
+
+        // Fungsi kirim parameter kecepatan dan terang
+        function kirimSetting(jenisSetting, nilai) {
+            // jenisSetting 2 = Speed, 3 = Brightness
+            let nama = jenisSetting === 2 ? "Speed" : "Brightness";
+            document.getElementById('logBox').innerText = `Mengatur ${nama} menjadi: ${nilai}`;
+            
+            if (dmxCharacteristic) {
+                let data = new Uint8Array([jenisSetting, nilai]);
+                dmxCharacteristic.writeValue(data);
+            }
+        }
+
+        // Fungsi kirim warna manual
+        function hexToRgb(hex) {
+            var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) } : null;
+        }
+
+        function kirimWarnaStatis(idLampu, hexColor) {
+            const rgb = hexToRgb(hexColor);
+            document.getElementById('logBox').innerText = `Set Lampu [${idLampu}] ke Warna R:${rgb.r} G:${rgb.g} B:${rgb.b}`;
+            
+            if (dmxCharacteristic) {
+                let data = new Uint8Array([idLampu, rgb.r, rgb.g, rgb.b]);
+                dmxCharacteristic.writeValue(data);
+            }
+        }
+    </script>
+</body>
+</html>
